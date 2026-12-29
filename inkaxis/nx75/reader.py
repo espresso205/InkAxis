@@ -184,7 +184,21 @@ def read_package(folder, *, layout=None):
         data["dimensions_readable"] = False
     data["warnings"] = warnings
     counts = Counter(x.get("status") for x in review.get("feature_coverage", {}).get("features", []))
+    from ..constraints import from_native
+
+    constraints = from_native(nx, read("feature-graph"), step)
+    bindings = {d["id"]: d for d in constraints["dimensions"]}
+    for v in views.values():
+        for d in v["dimensions"]:
+            item = bindings[d["id"]]
+            d.update(
+                face_ids=item["face_ids"],
+                hole_ids=item["hole_ids"],
+                constraints=item["values"],
+                sheet_marks=item["sheet_marks"],
+            )
     data["nx"] = dict(
+        binding_counts=constraints["counts"],
         version=nx.get("host_version"),
         total_features=review.get("feature_coverage", {}).get("total"),
         verified_features=review.get("feature_coverage", {}).get("resolved"),

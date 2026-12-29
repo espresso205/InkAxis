@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尺寸追溯｜墨衡工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei";color:#153548;background:#f2f6f7}header{background:#102d41;color:white;padding:18px 4%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}header span{color:#92e3d1}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:16px;margin:auto;max-width:1680px;padding:20px 3%}article,aside{background:white;border:1px solid #dae3e6;border-radius:14px;padding:15px;min-width:0}h1{font-size:22px;margin:0 0 10px}h2{font-size:17px;margin:7px 0}p{margin:5px 0;color:#526c79;font-size:14px}button,input,select{font:inherit;color:inherit;border:1px solid #d4e2e4;background:#fff;border-radius:7px;padding:6px 10px;max-width:100%;margin:2px;cursor:pointer}button:hover,.active{background:#def2eb;color:#00685d;border-color:#599e95}#list{max-height:56vh;overflow:auto}#list button{width:96%;text-align:left;overflow-wrap:anywhere}small{display:block;color:#61737e;font-size:12px}#detail{border-top:1px solid #d8e2e4;padding-top:8px;overflow-wrap:anywhere}#board{overflow:auto;max-height:68vh;margin:12px 0}#paper{position:relative;width:100%}img{display:block;width:100%}.mark{margin:0;position:absolute;min-width:6px;min-height:6px;border-radius:2px;border:1px solid #13887760;outline:2px solid transparent;background:#00ac8414;padding:0}.mark.on{background:#ffb5365c;outline:3px solid #cc580f;border-color:#cc580f}.count{font-weight:600;color:#007c6e}#query{width:97%;margin:10px 0}.pick{color:#924314}
+@media(max-width:900px){main{grid-template-columns:100%}#list{max-height:260px}header{gap:6px}article{padding:10px}}
+</style>
+<header><b>◩ 墨衡工坊　/　尺寸追溯</b><span id="status"></span></header>
+<main><article><h1>图纸与约束</h1><p>点选图中标注，查看对应的几何对象。也可从列表反查受控尺寸。</p>
+<button id="minus">缩小</button><button id="plus">放大</button><button id="reset">全图</button><select id="page" aria-label="图纸页码"></select>
+<div id="board"><div id="paper"><img id="image" alt="工程图纸"></div></div><div id="detail"></div></article>
+<aside><h2>反向查询</h2><div id="tabs"></div><input id="query" placeholder="输入尺寸编号、孔号或面号" aria-label="搜索"><div id="list"></div></aside></main>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+const $=id=>document.getElementById(id),{graph:g,marks,imgs}=JSON.parse($('packet').textContent),groups={dimensions:'尺寸',holes:'孔组',faces:'面',entities:'图元'},keys=Object.keys(groups).filter(k=>g[k]),dims=g.dimensions;
+let kind='dimensions',active=null,ids=[],page=1,scale=1;
+function add(t,p,text){const n=document.createElement(t);n.textContent=text;p.append(n);return n}
+function button(p,t,f){const n=add('button',p,t);n.onclick=f;return n}
+$('status').textContent=g.counts.linked+'/'+g.counts.annotations+'项标注已关联　'+(g.holes?g.holes.length+'个孔 · '+g.faces.length+'个面':g.entities.length+'个图元');
+imgs.forEach((_,i)=>add('option',$('page'),'第'+(i+1)+'页').value=i+1);
+$('page').onchange=()=>{page=+$('page').value;paper()};$('page').hidden=imgs.length<2;
+function paper(){let p=$('paper');p.querySelectorAll('button').forEach(e=>e.remove());if(!imgs.length){$('board').hidden=true;return}
+$('image').src=imgs[page-1];$('page').value=page;
+for(let m of marks.filter(m=>m.page===page)){const [x,y,w,h]=m.rect,n=button(p,'',()=>choose('dimensions',m.id));n.title=m.id;n.setAttribute('aria-label',m.id);n.className='mark'+(ids.includes(m.id)?' on':'');Object.assign(n.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'})}}
+function title(o){return [o.id,o.caption||o.annotation||o.label||o.kind].filter(Boolean).join('　')}
+function choose(k,id){let o=g[k]?.find(o=>o.id===id);if(!o)return;active=id;kind=k;ids=k==='dimensions'?[id]:o.annotations||o.annotation_ids||[];
+let m=marks.find(m=>ids.includes(m.id));if(m)page=m.page;paper();let root=$('detail');root.replaceChildren();add('h2',root,title(o));
+let fields={depth:'深度',pilot_diameter:'导孔直径',through:'贯通',back:'反面',drill_angle:'钻尖角',quantity:'数量',flat_bottom:'平底'};
+if(o.values?.length)add('p',root,o.values.map(r=>(fields[r.kind]||'尺寸')+(r.value===true?'':r.value+(r.unit==='count'?'个':r.unit==='deg'?'°':r.unit||''))).join('　'));
+if(o.measured!=null)add('p',root,'标注值'+o.value+'mm　实测'+Number(o.measured.toFixed(3))+'mm');
+if(o.source_mark)add('p',root,'手写标记'+o.source_mark+'　识别置信度'+Math.round(o.confidence*100)+'%');
+if(o.linked===false||!ids.length)add('p',root,'当前没有可确认的关联尺寸。');
+for(let [to,refs] of [['dimensions',k==='dimensions'?[]:ids],['holes',o.hole_ids],['faces',o.face_ids||o.faces],['entities',o.entity_ids]]){
+ if(!refs?.length)continue;add('p',root,'关联'+groups[to]+' · '+refs.length);for(let item of refs)button(root,item,()=>choose(to,item))}
+list()}
+function list(){let menu=$('tabs'),root=$('list');root.replaceChildren();menu.replaceChildren();
+for(let k of keys)button(menu,groups[k]+g[k].length,()=>{kind=k;$('query').value='';list()}).className=k===kind?'active':'';
+let q=$('query').value.toLowerCase();for(let o of g[kind].filter(o=>title(o).toLowerCase().includes(q))){let n=button(root,title(o),()=>choose(kind,o.id));n.className=o.id===active?'active':'';add('small',n,kind==='dimensions'?(o.linked?'已关联':'未关联'):'关联'+(o.annotation_ids||o.annotations||[]).length+'项尺寸')}}
+function zoom(n){scale=Math.min(5,Math.max(1,n));$('paper').style.width=scale*100+'%'}
+$('query').oninput=list;$('plus').onclick=()=>zoom(scale*1.35);$('minus').onclick=()=>zoom(scale/1.35);$('reset').onclick=()=>zoom(1);
+paper();list();if(dims.length)choose('dimensions',(dims.find(d=>d.values?.some(v=>v.kind==='back'))||dims[0]).id);
+</script></html>

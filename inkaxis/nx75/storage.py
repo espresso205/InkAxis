@@ -104,4 +104,16 @@ def check_drawing(directory, sha, recipe=NX_RECIPE):
     required.update(validate_package(directory, manifest, sha))
     if not required.issubset(files):
         raise ValueError(f"Incomplete drawing manifest at {directory}")
+    if manifest.get("constraints_schema") or "constraints.json" in files:
+        from ..constraints import from_native
+
+        if "constraints.json" not in files:
+            raise ValueError("Missing native constraint graph")
+
+        def read(name):
+            return json.loads((directory / (name + ".json")).read_bytes())
+
+        computed = from_native(read("nx-check"), read("feature-graph"), read("step"))
+        if read("constraints") != computed:
+            raise ValueError("Native geometry and constraints differ")
     return manifest

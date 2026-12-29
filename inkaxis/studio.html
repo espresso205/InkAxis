@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>墨衡工坊｜工程图工作台</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei",system-ui;background:#f2f6f6;color:#143447;margin:0}header{background:#0d2a3b;color:white}header div,main{max-width:1320px;margin:auto;padding:20px 4%}header div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{font-size:18px;letter-spacing:1px}header small{margin-left:auto;color:#9ee0d4}main{padding-bottom:5em}h1{margin:12px 0 4px;font-size:29px}p{color:#597283;margin:2px 0 12px}h2{font-size:18px;margin:4px 0 12px}nav{display:flex;gap:6px;margin:20px 0;flex-wrap:wrap}button,a,.capture{display:inline-block;background:#fff;padding:9px 15px;text-decoration:none;font:inherit;color:#155161;border-radius:8px;border:1px solid #cadddf;cursor:pointer}button:hover,a:hover,.capture:hover{background:#e3f5f0}.action,.selected{background:#006e63;color:white;border:1px solid #006e63}.action:hover,.selected:hover{background:#00574e}form>button{width:100%;margin-top:15px}button:disabled{opacity:.55;cursor:progress}.grid{display:grid;grid-template-columns:minmax(310px,365px) minmax(0,1fr);gap:18px;align-items:start}form,article{background:#fff;border:1px solid #dbe4e6;border-radius:14px;padding:22px;min-width:0}input,select,textarea{font:inherit;background:white;width:100%;border:1px solid #c7dadd;border-radius:7px;padding:9px 10px;display:block;color:#143447;margin-top:5px;min-width:0}input[type=file]{font-size:13px;cursor:pointer;background:#f6f9f9}input::file-selector-button{border:0;background:#e0efed;border-radius:4px;color:#00685d;padding:7px 8px;margin-right:8px}label{display:block;font-weight:600;margin:8px 0 12px}small{display:block;font-size:13px;color:#5d7682}summary{cursor:pointer;color:#086f6a;margin:16px 0 4px}details label,input,textarea,select{font-weight:400}#message{margin:10px 0 0;overflow-wrap:anywhere}#message.error{color:#ae2c22}#links{display:flex;gap:8px;flex-wrap:wrap}#links a{font-size:14px}#result{min-height:420px}figure{margin:0}svg{width:100%;max-height:270px;background:#f1f7f7;border-radius:10px}#total{display:flex;gap:18px;align-items:center;margin:0 0 16px;flex-wrap:wrap}#total b{color:#006e63;font:bold 36px/1.1 Consolas,monospace}#total div{flex:1;min-width:155px}#total p{margin:0}#deductions>div{background:#f6f9f9;border-left:3px solid #d48543;padding:10px 15px;margin:12px 0}#deductions p{margin:3px 0}img{width:100%;border:1px solid #dce5e7;border-radius:8px}#inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px}#inputs label{margin:0 0 12px;color:#426775}#inputs input{font-weight:500}#inputs label.warn{color:#ac4818}#empty h2{margin-top:15px}.capture{display:none}#progress{height:4px;background:#daeeee;border-radius:4px;overflow:hidden;margin-top:12px}#progress:after{content:"";display:block;background:#058271;width:42%;height:4px;animation:loading 1.6s infinite alternate}@keyframes loading{to{transform:translateX(150%)}}[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:100%}header div{gap:6px}header small{display:none}h1{font-size:24px}form,article{padding:15px}main{padding-top:10px}nav{gap:4px;margin:12px 0}nav button{font-size:14px;flex:auto;padding:9px 6px}#result{min-height:0}.capture{display:block;text-align:center}#total b{font-size:30px}input,textarea{font-size:16px}}
+</style>
+<header><div><b>◩ 墨衡工坊</b>　/　拆开学<small>●　本地计算　·　文件保存在本机</small></div></header>
+<main><h1>工程图工作台</h1><p>拍下作业，检查孔位、轮廓和尺寸。也可以从三维模型生成参考图。</p>
+<nav id="tabs"><button data-mode="scan" class="selected">拍照批改</button><button data-mode="cad">图纸对照</button><button data-mode="step">STEP出图</button></nav>
+<div class="grid">
+<form id="entry">
+<label><span id="caption">作业照片或单页扫描件</span><input required id="source" type="file"></label>
+<label class="capture" id="camera">使用后置摄像头拍摄<input hidden id="lens" type="file" accept="image/*" capture="environment"></label>
+<small id="tip"></small>
+<label id="ocrmode">原稿类型<select id="reading"><option value="auto">自动 · 手写作业与印刷标注</option><option value="print">工程图印刷件 · 旋转文字与公差</option><option value="hand">手写数字优先</option></select></label><div id="keys"><label><span id="keytitle">标准答案（选填）</span><input id="answer" type="file" accept=".json,.dxf,.pdf"></label>
+<small>支持DXF、结构化JSON和矢量PDF。单视图DXF默认按模型实长读取。</small>
+<details><summary>比例与视图设置</summary><label id="widthrow">外轮廓实际宽度/mm<input id="width" type="number" step="any" min=".001" placeholder="默认按图上总长、总高自动标定"></label>
+<label>作业分区JSON<textarea rows="2" id="layout" placeholder="单视图可留空"></textarea></label>
+<label>答案分区JSON<textarea rows="2" id="ref" placeholder="纸面比例、分区或图层映射"></textarea></label></details>
+</div>
+<div id="enginebox" hidden><label>引擎<select id="engine"><option value="auto">自动 · NX优先</option><option value="nx75">仅NX7.5原生</option><option value="occt">独立三视图 · OCCT</option></select></label><label>图签名称<input id="title" value="PART" maxlength="48"></label></div>
+<button class="action" id="go">开始识别</button><div id="progress" hidden></div><p id="message" role="status"></p></form>
+<article id="result"><div id="empty">
+<figure><svg viewBox="0 0 660 290" role="img" aria-label="三孔板尺寸定位示意"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#b2d0d0"/></pattern></defs><rect width="660" height="290" fill="url(#grid)"/>
+<g fill="none" stroke="#134b5c" stroke-width="2.6"><path d="M110 64H525V242H110Z"/><circle cx="190" cy="120" r="23"/><circle cx="315" cy="153" r="43"/><circle cx="440" cy="183" r="21"/></g>
+<g fill="none" stroke="#147768" stroke-width="1.1"><path d="M110 56V26M525 56V26M110 36H525M190 86V154M155 120H225M260 153H370M315 99V207M440 150V216M407 183H473" stroke-dasharray="12 3 2 3"/><path d="M200 99L225 78H262M350 129L397 92H455"/></g>
+<circle cx="454" cy="183" r="26" stroke="#d46632" stroke-dasharray="6 4" stroke-width="3" fill="#edbd8250"/><path d="M480 183l68 -40h56" stroke="#b44424" fill="none" stroke-width="1.6"/>
+<g fill="#007060" font-family="Consolas,monospace" font-size="16"><text x="302" y="29">100</text><text x="227" y="75">Ø12</text><text x="402" y="87">Ø20</text><text x="551" y="136" fill="#b44424">+3mm</text></g></svg></figure>
+<h2 id="intro"></h2><p id="help"></p><small>示意图　·　正式结果由本次上传的文件计算</small></div>
+<div id="out" hidden><div id="total"></div><div id="links"></div><div id="deductions"></div><p id="warning"></p>
+<details id="correct"><summary>核对手写标注，修正后重新评分</summary><p>按原图编号核对文字。清空误识别的标记，保留作业原有的错误。每次重新评分都会保存新记录。</p><img id="preview" alt="手写图标注编号"><div id="inputs"></div><label><input type="checkbox" style="display:inline;width:auto;margin-right:6px" id="coverage">已对照原稿，确认图元与标注已完整提取，按漏画、漏标计分</label><button id="rerun" class="action">按修正内容重算</button></details></div>
+</article></div></main>
+<script>
+const $=id=>document.getElementById(id),entry=$('entry'),src=$('source'),answer=$('answer'),go=$('go');
+let mode='scan',words=[],original={},busy=false;
+function add(parent,tag,text){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function reset(){$('coverage').checked=false;words=[];original={};$('out').hidden=true;$('empty').hidden=false;$('message').textContent='';go.textContent=mode==='step'?'生成工程图':mode==='scan'&&!answer.files.length?'识别并转成DXF':'开始批改'}
+function switchMode(key){mode=key;entry.reset();$('lens').value='';reset();let scan=key==='scan',step=key==='step';
+for(let n of $('tabs').children)n.classList.toggle('selected',n.dataset.mode===key);
+src.accept=scan?'.jpg,.jpeg,.png,.tif,.tiff,.webp,.pdf':step?'.step,.stp':'.dxf,.pdf,.json';
+$('ocrmode').hidden=$('widthrow').hidden=$('camera').hidden=!scan;$('enginebox').hidden=!step;$('keys').hidden=step;answer.required=key==='cad';
+$('caption').textContent=scan?'作业照片或单页扫描件':step?'三维零件或装配体':'待批改图纸';
+$('keytitle').textContent=scan?'标准答案（选填）':'标准答案';
+$('tip').textContent=scan?'拍全纸张四角，保留尺寸和引线。仅上传照片可直接转成DXF。':step?'支持STEP和STP。原生出图可能需要数分钟。':'支持DXF、矢量PDF和工程图JSON。';
+$('intro').textContent=step?'从模型到三视图':scan?'先读原稿，再对照答案':'叠图查看每一处扣分';
+$('help').textContent=step?'生成图纸、尺寸约束表和检查清单。自动模式会在NX无法出图时转用独立投影。':'系统按图面比例还原轮廓，将圆心位置、孔径和标注文字分开核对。点击报告中的扣分项，查看具体改法。'}
+$('tabs').onclick=e=>{if(!busy&&e.target.dataset.mode)switchMode(e.target.dataset.mode)};
+$('reading').onchange=src.onchange=answer.onchange=reset;$('lens').onchange=()=>{if($('lens').files.length){src.files=$('lens').files;reset()}};
+const labels={'review.html':'打开批改报告','bindings.html':'尺寸追溯','drawing.pdf':'图纸PDF','drawing.dxf':'下载DXF','drawing.prt':'原生PRT','drawing.json':'图纸数据','ocr.json':'原始读数','report.json':'评分记录','constraints.json':'约束表','manifest.json':'检查清单'};
+function display(d){
+$('empty').hidden=true;$('out').hidden=false;let total=$('total'),links=$('links'),loss=$('deductions');total.replaceChildren();links.replaceChildren();loss.replaceChildren();
+let grade=d.grade;
+add(total,'b',grade?(d.score==null?'未计分':d.score+'分'):d.engine||'DXF');
+let box=add(total,'div','');add(box,'h2',grade?(grade.status==='review'?'已核实项目得分':'批改结果'):d.engine?'出图完成':d.calibrated?'已按毫米转图':'像素图待标定');
+add(box,'p',grade?grade.summary:(d.bindings?d.bindings.linked+'/'+d.bindings.annotations+'项尺寸已关联':'请补充实际宽度'));
+for(let [k,l] of Object.entries(labels)){if(!d.files[k])continue;let a=add(links,'a',l);a.href=d.files[k];a.target='_blank';a.rel='noopener';if(k==='review.html'||k==='drawing.pdf')a.className='action'}
+for(let row of grade?.deductions||[]){let card=add(loss,'div','');add(card,'b','−'+row.points+'分　'+row.title);add(card,'p',row.feedback)}
+$('warning').textContent=[d.fallback,...d.warnings||[],d.engine==='OCCT'?'教学投影。验收前请补全制造要求。':d.status==='needs_revision'?'出图检查发现待修订项。':''].filter(Boolean).join('　');
+$('correct').hidden=!d.words?.length;$('correct').open=d.calibrated===false||d.words?.some(w=>w.confidence<.8||!w.dimension);
+if(d.words){let info=add($('total'),'small',d.ocr?.engineering_reads?'工程尺寸模型已核读'+d.ocr.engineering_reads+'处标注':(d.ocr?.ocr_mode==='print'&&!d.ocr?.engineering_available?'本机未安装专用模型，使用通用OCR':'已保留原图和文字位置'));$('preview').src=d.files['preview.jpg'];let group=$('inputs');group.replaceChildren();words=d.words;
+for(let w of words){let label=add(group,'label',w.id+' · '+(w.reading?.label||'文字')+' '+Math.round(100*w.confidence)+'%'),input=add(label,'input','');if(w.confidence<.8||!w.dimension)label.className='warn';input.value=w.text;input.id='value-'+w.id;original[w.id]=w.original??w.text;input.maxLength=40;if(w.engineering&&w.engineering.text!==w.text)add(label,'small','另一读数'+w.engineering.text)}}
+if(innerWidth<820)$('result').scrollIntoView({behavior:'smooth'})}
+$('rerun').onclick=()=>entry.requestSubmit();
+entry.onsubmit=async e=>{e.preventDefault();if(busy)return;let msg=$('message');msg.className='';msg.textContent=mode==='step'?'正在生成视图并核对尺寸…':'正在读取作业并核对图元…';
+try{
+busy=true;$('progress').hidden=false;for(let n of [...entry.elements,$('rerun')])n.disabled=true;
+const form=new FormData();form.set('source',src.files[0]);if(answer.files.length)form.set('answer',answer.files[0]);form.set('mode',mode);form.set('engine',$('engine').value);form.set('title',$('title').value);
+let changes={},config=JSON.parse($('layout').value||'{}');for(let w of words){let s=$('value-'+w.id).value.trim();if(s!==original[w.id])changes[w.id]=s}
+if(mode==='scan')config.ocr_mode=$('reading').value;if(mode==='scan'&&words.length&&$('coverage').checked)config.coverage='checked';if($('width').value)config.width_mm=Number($('width').value);form.set('options',JSON.stringify(config));form.set('edits',JSON.stringify(changes));form.set('reference_layout',$('ref').value||'{}');
+const res=await fetch('/api/process',{method:'POST',headers:{'X-InkAxis':'1'},body:form}),data=await res.json();if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'请检查输入文件和设置。');display(data);msg.textContent='处理完成，文件已保存。'
+}catch(err){msg.className='error';msg.textContent=err.message}finally{busy=false;$('progress').hidden=true;for(let n of [...entry.elements,$('rerun')])n.disabled=false}}
+switchMode('scan')
+</script></html>

@@ -3,16 +3,16 @@
 :root{--navy:#102a3b;--green:#007a75;--rust:#b6391d;--bg:#f3f6f6;--muted:#576d79;--edge:#dce5e6}
 *{box-sizing:border-box}body{font:14px/1.6 "Microsoft YaHei",system-ui;color:var(--navy);margin:0;background:var(--bg)}main,header>div{max-width:1360px;padding:0 4%;margin:auto}header{background:var(--navy);color:white;padding:17px 0}header div,.flex,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header b{letter-spacing:2px}header span{color:#93dace;font-size:12px}.end{margin-left:auto}main{padding-bottom:60px}button,select{background:white;padding:7px 13px;border:1px solid var(--edge);font:inherit;border-radius:6px;color:inherit;cursor:pointer}button.active,button:hover{border-color:var(--green);background:#e2f5f0;color:#006661}h1{font-size:27px;margin:23px 0 4px;letter-spacing:1px}h2{font-size:16px;margin:0}p{margin:4px 0;color:var(--muted)}.grid,.metrics{display:grid;gap:14px;margin:16px 0}.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}.metrics{grid-template-columns:repeat(4,1fr)}article,section{border:1px solid var(--edge);border-radius:12px;background:white;padding:16px;min-width:0}section{padding:12px 18px}section strong{font:600 25px/1.45 Consolas,monospace;display:block}small{color:var(--muted);font-size:12px}.green{color:var(--green)}.red{color:var(--rust)}.screen{margin:12px 0;background-color:#f8fbfb;background-image:radial-gradient(#cbdadc .8px,transparent .9px);background-size:16px 16px;border-radius:8px;border:1px solid #d7e3e4;overflow:hidden}svg{width:100%;height:390px;display:block;touch-action:none;cursor:grab}svg:active{cursor:grabbing}svg *{vector-effect:non-scaling-stroke}svg circle{cursor:pointer}#issues{max-height:474px;overflow:auto;margin-top:12px;padding-right:4px}.issue{text-align:left;border-width:0 0 1px;border-radius:0;width:100%;padding:12px 10px}.issue small{display:block;margin-top:3px;overflow-wrap:anywhere}.issue b{margin-right:8px;font-size:12px}.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:#e8f2f0;color:var(--green)}.tag.red{background:#fff0e8;color:var(--rust)}nav{gap:5px}nav button{padding:5px 10px}#matrix{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;margin:10px 0}td,th{padding:9px 11px;text-align:left;border-bottom:1px solid #edf0f0}th{background:#f2f6f7;color:#506872;font-weight:500}tbody tr[data-i]{cursor:pointer}tbody tr:hover{background:#edf9f6}details{background:white;border:1px solid var(--edge);padding:14px 16px;border-radius:10px;margin:12px 0}summary{font-weight:600;cursor:pointer}#note{font-size:13px}textarea{font:inherit;width:100%;min-height:75px;margin:10px 0;border:1px solid var(--edge);border-radius:8px;padding:9px}a{color:#02716b}#status{font-size:13px}
 @media(max-width:890px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:7px}section{padding:8px 11px}section strong{font-size:21px}article{padding:12px}svg{height:300px}h1{font-size:22px}header span{display:none}#issues{max-height:310px}#status{font-size:11px}}@media print{button,nav,select{display:none}#issues{max-height:none}.grid{display:block}body{background:white}article{break-inside:avoid}svg{height:270px}}
-</style>
+#total{color:#fff;background:#113948;border:0;border-radius:14px;margin:16px 0;display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:14px 24px}#total strong{font:bold 42px/1.2 Consolas,monospace;color:#9af0d7}#total p{color:#e6f2f0;max-width:60em}#total small{color:#a5cdc7}.issue b{display:block;font-size:15px;margin-bottom:5px}.issue span{line-height:1.8}#photo img{max-width:100%;display:block;margin:10px auto}#detailnote{color:#586b7c}#parts{display:flex;gap:8px;flex-wrap:wrap}#parts span{border-radius:5px;background:#ebf3f4;padding:5px 10px}.issue p{font-size:12px}.issue small{font-family:Consolas,monospace}.issue:focus{outline-color:var(--green)}#points{overflow:auto}@media(max-width:640px){#total{gap:6px}#total strong{font-size:34px}.grid article:nth-child(2){grid-row:1}#issues{max-height:235px}svg{height:260px}}@media print{.issue{display:block}#total strong,#total p,#total small{color:black}}</style>
 <header><div><b>◩ 墨衡工坊</b><span>INKAXIS / DRAWING REVIEW</span><div class="end" id="status"></div></div></header>
-<main><h1 id="title"></h1><p id="brief"></p><div id="metrics" class="metrics"></div>
+<main><h1 id="title"></h1><p id="brief"></p><section id="total"><div><small id="scope">本题得分</small><strong id="score"></strong></div><div><h2 id="headline"></h2><p id="next"></p><small id="conf"></small></div></section><div id="parts"></div><div id="metrics" class="metrics"></div>
 <div class="grid"><article><div class="flex"><select id="view" aria-label="切换视图"></select><nav id="mode" class="end"><button data-mode="both" class="active">叠图</button><button data-mode="a">答案</button><button data-mode="b">待评图</button></nav></div>
 <div class="screen"><svg id="art" xmlns="http://www.w3.org/2000/svg" aria-label="工程图几何叠加" role="img"></svg></div>
 <div class="flex"><span class="green">━ 答案</span><span class="red">┄ 待评图</span><small>滚轮缩放，拖动平移</small><nav class="end"><button id="minus">−</button><button id="plus">＋</button><button id="reset">复位</button></nav></div><p id="matrix"></p></article>
-<article><div class="flex"><h2>批改意见</h2><select class="end" aria-label="筛选意见" id="filter"><option value="">全部</option><option value="error">差异</option><option value="review">复核</option><option value="warning">提示</option></select></div><div id="issues"></div></article></div>
-<article><h2>逐圆对照</h2><p id="note"></p><div class="table" id="circles"></div></article>
+<article><div class="flex"><h2>批改意见</h2><select class="end" aria-label="筛选意见" id="filter"><option value="">改图建议</option><option value="error">扣分项</option><option value="review">核对原稿</option><option value="all">全部证据</option></select></div><div id="issues"></div></article></div>
+<details id="photo" hidden><summary>原图与手写标注编号</summary></details><article><h2>逐圆对照</h2><p id="note"></p><div class="table" id="circles"></div></article>
 <details open><summary>标注核对单</summary><div class="table" id="dims"></div></details>
-<details><summary>课程评分建议与证据范围</summary><div id="points"></div></details>
+<details><summary>分项得分与计分规则</summary><div id="points"></div></details>
 <details id="rulepane"><summary>图纸格式与NX原生校验</summary><div id="rules"></div></details>
 <article><h2>教师复核</h2><p>记录本题允许的替代表达、复核意见及返工要求。导出文件仅保存在当前设备。</p><textarea id="feedback" placeholder="请输入评语"></textarea><button id="export">导出评语与证据</button></article>
 <p style="margin-top:16px">几何与标注分数只反映可比项目。结果须由教师复核，不能作为制造放行或整套国标合规证明。</p></main>
@@ -56,7 +56,28 @@ $('mode').onclick=e=>{if(!e.target.dataset.mode)return;mode=e.target.dataset.mod
 svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.88)};let drag;
 svg.onpointerdown=e=>{if(e.target.nodeName==='circle')return;svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
 svg.onpointermove=e=>{if(!drag)return;const k=svg.getScreenCTM().a;box[0]-=(e.clientX-drag[0])/k;box[1]-=(e.clientY-drag[1])/k;drag=[e.clientX,e.clientY];update()};svg.onpointerup=svg.onpointercancel=()=>drag=null;
-function renderIssues(){let root=$('issues');root.replaceChildren();let items=r.issues.filter(x=>!$('filter').value||x.severity===$('filter').value);
+const grade=r.grade,loss=grade.deductions,review=grade.review_items;
+$('score').textContent=grade.score==null?'—':grade.score+'分';
+$('scope').textContent=grade.status==='review'?'已核实项目得分':'本题得分';
+$('headline').textContent=grade.score==null?grade.summary:loss.length?'修改'+loss.length+'处，共扣'+fmt(100-grade.score)+'分':'已核对的项目全部通过';
+$('next').textContent=loss.length?'先改'+loss[0].title+'。点击扣分项可定位图元。':grade.score==null?'':review.length?'请核对未计分的项目。':'视图、轮廓和可判定的标注均与答案一致。';
+$('conf').textContent='评分置信度'+pct(grade.confidence)+'　'+(review.length?review.length+'项待确认，不计扣分':'所有扣分均可定位到图面证据');
+for(let z of grade.breakdown)el('span',$('parts'),z.label+'　'+fmt(z.earned)+'/'+fmt(z.weight),z.earned<z.weight?'red':'green');
+if(data.preview){$('photo').hidden=false;let img=el('img',$('photo'));img.src=data.preview;img.alt='校正后的纸面原图'}
+function renderIssues(){
+if($('filter').value!=='all'){
+let root=$('issues');root.replaceChildren();
+for(const entry of [...loss,...review]){
+ const deducted=entry.points!=null;if($('filter').value&&($('filter').value==='error')!==deducted)continue;
+ const o=r.issues[entry.issue_indices[0]]||entry,i=ms.findIndex(m=>m.ref&&m.ref===o.ref_view||m.cand&&m.cand===o.cand_view);
+ const t=el("button",root,"","issue");
+ el('b',t,deducted?'−'+entry.points+'分　'+entry.title:'核对原稿',deducted?'red':'green');
+ el('span',t,entry.feedback);const tags=(entry.related_ids||[]).filter(x=>/^T[0-9]+$/.test(x));
+ if(tags.length)el('small',t,'原图标记　'+tags.join('、'));
+ t.onclick=()=>{for(let s of root.children)s.classList.remove('active');t.classList.add('active');if(i>=0){locate(i,o);if(innerWidth<650)$('art').scrollIntoView({behavior:'smooth',block:'center'})}}
+}
+if(!root.children.length)el('p',root,'本栏没有待修改项目。');return}
+let root=$('issues');root.replaceChildren();let items=r.issues;
 if(!items.length)el('p',root,'此分类下没有待处理的意见。');for(const o of items){
 let i=ms.findIndex(m=>m.ref&&m.ref===o.ref_view||m.cand&&m.cand===o.cand_view),t=el("button",root,"","issue");el("b",t,lv[o.severity],o.severity==='error'?'red':'green');el("span",t,o.message);
 el("small",t,[(i>=0?display(ms[i]):''),o.ref_id||o.cand_id,o.other_controls?.map(x=>x.view+' / '+x.id).join('、'),field[o.field],o.expected!=null?'应为'+fmt(o.expected,3):'',o.actual!=null?'读到'+fmt(o.actual,3):''].filter(Boolean).join(" · "));
@@ -68,11 +89,12 @@ link(table($('circles'),['视图','参考圆','待评圆','参考Ø','待评Ø',
 let ds=d.matches.flatMap(q=>(q.fields||[]).map(z=>[q.ref_view,q.ref_text||q.ref_id,q.cand_text||q.cand_id,field[z.field]||z.field,fmt(z.expected),fmt(z.actual),fmt(z.measured,3),z.status==='ok'?'符合':z.status==='review'?'待核':'差异']));
 table($('dims'),['参考视图','参考标注','待评标注','项目','应为','读到','实测','核对'],ds);
 el('p',$('dims'),'缺失项见批改意见。未能解析或定位的尺寸不计为正确。');
-let pp=$('points');el('p',pp,'暂计'+r.rubric.earned+'分，另有'+r.rubric.pending+'分待核。教师确认前不生成最终成绩。');table(pp,['本课指标','权重','暂计'],r.rubric.items.map(v=>[v.label,v.weight,v.points??'人工核对']));
-el('p',pp,'课堂建议量表尚未经过教师盲评校准。视图范围、标注等效性和投影关系需按题目要求复核。');
+let pp=$('points');table(pp,['评分项','分值','得分'],grade.breakdown.map(v=>[v.label,v.weight,v.earned]));
+el('p',pp,'按题目可核对的项目折算为百分制。同一孔位连带产生的注值错误合并扣分。低置信度文字保留原图编号。');
+if(b.source?.calibration)el('p',pp,'比例依据为'+({overall_xy:'图上外形长宽，两项兼作标尺。',width:'输入的外轮廓实际宽度。',manual:'用户提供的像素比例。',unscaled:'缺少实长，不能自动评分。'}[b.source.calibration.method]||'纸面标尺。'));
 let nr=$("rules"),map={native_coverage:'可追溯特征比例',frame_clearance:'图框余量/mm',view_fill:'视图外接框占比',sheet_format:'图幅',view_bounds:'视图边界',stroke_ratio:'线宽比',vector_page:'矢量图元',section_evidence:'剖切标识'},ok={not_applicable:'不适用',passed:'通过',pass:'通过',warning:'提示',review:'待核',pending:'待核',failed:'差异'};
 if(r.nx)el('p',nr,'NX'+r.nx.version+' · '+(r.nx.status==='mechanical_checks_passed'?'机械检查通过':'出图待修订')+' · '+r.nx.native_dimensions+'项原生尺寸，按本题分区选取。');
 table(nr,['核查项目','依据','读数','状态'],[...r.rules.map(v=>[map[v.code]||v.code,'课程规则',fmt(v.actual,4),ok[v.status]]),...(r.nx?.rules||[]).map(v=>[v.label,(v.standard||'')+' '+(v.clause||''),'—',ok[v.status]||v.status])]);
 $('export').onclick=()=>{let n=document.createElement('a');n.href=URL.createObjectURL(new Blob([JSON.stringify({title:data.title,comment:$('feedback').value,report:r},null,2)],{type:'application/json'}));n.download='InkAxis-review.json';n.click();setTimeout(()=>URL.revokeObjectURL(n.href),1500)};
-index=Math.max(0,ms.findIndex(m=>m.circles?.length));let first=r.issues.find(o=>o.severity==="error"&&o.ref_view);if(first){index=Math.max(0,ms.findIndex(m=>m.ref===first.ref_view));focus=first}render();
+index=Math.max(0,ms.findIndex(m=>m.circles?.length));let first=r.issues[loss[0]?.issue_indices?.[0]]||r.issues.find(o=>o.severity==="error"&&o.ref_view);if(first){index=Math.max(0,ms.findIndex(m=>m.ref===first.ref_view));focus=first}render();
 </script></html>

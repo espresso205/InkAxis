@@ -2,6 +2,23 @@
 
 “拆开学”的工程图生成和作业复核模块。给定STEP可在有授权的工作站上生成NX7.5原生图纸。教师可用独立二维答案对照DXF、矢量PDF、结构化作业或单页NX图包。报告离线运行，支持逐孔叠图、错线定位、尺寸核对和导出评语。
 
+## 0.2工作台与自动批改
+
+用Python3.12在仓库根目录安装。新环境首次需要下载依赖。已有本地模型的工作站可以直接运行最后一行。
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe -e ".[studio,model,projection,nx]"
+.\.venv\Scripts\python.exe -X utf8 tools/prepare_edocr.py
+.\.venv\Scripts\python.exe -X utf8 -m inkaxis serve --port 8732
+```
+
+打开[本机工作台](http://127.0.0.1:8732)，选择examples/hand-fault.jpg和examples/hand-answer.dxf，可复验三孔板的87.78分。点开原图标记T003查看Ø22与实测Ø20的差别。选择examples/hand-correct.jpg得到100分。两张图是含真实手写数字的合成照片。评分按可观测项目重分配权重，核对原稿后可重新计算。
+
+- [部署、接口与双入口核验](docs/studio.md)列出如何连接原仓库和运行批改。
+- [OCR方案与实测](docs/ocr.md)说明模型准备、适用范围、训练数据和复测方法。[第三方许可](inkaxis/THIRD_PARTY_NOTICES.md)随安装包保留。
+- [通用出图](docs/orthographic.md)、[手绘矢量化](docs/sketch.md)和[评分细则](docs/grading.md)说明对应算法。
+
 ## 先验收一个错孔
 
 用Python3.12进入仓库，以下命令适用于Windows与PowerShell。只评图无需安装NX。
@@ -62,7 +79,7 @@ python -m inkaxis evaluate examples/answer.dxf runs/plate --ref-layout examples/
 |[report](inkaxis/review.html)|离线HTML和教师评语导出|
 |[数据约定](docs/contract.md)与[验收方法](docs/validation.md)|移动端和教师端接入、指标与局限|
 
-移动端可离线阅读HTML或解析JSON。原生出图留在Windows工作站，几何和标注评测可独立运行。当前仓库交付评测模块、报告与示例，Android应用、拍照识别和课程系统对接待开发。教师确认前不自动发布成绩，不作加工放行。
+移动端可离线阅读HTML或解析JSON。原生出图留在Windows工作站，几何和标注评测可独立运行。电脑端支持纸面拍照、OCR与DXF回读，手机浏览器可复用接口。Android原生应用和课程系统对接待开发。教师确认前不自动发布成绩，不作加工放行。
 
 ## 测试
 

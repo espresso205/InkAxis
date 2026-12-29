@@ -13,7 +13,16 @@ from .dimensions import compare_dimensions
 
 def read(path, layout=None):
     if Path(path).is_dir():
+        import json
+        from .pipeline import HLR, verify
         from .nx75.reader import read_package
+
+        manifest = Path(path) / "manifest.json"
+        if not manifest.exists():
+            return load_drawing(Path(path) / "drawing.json")
+        if json.loads(manifest.read_bytes()).get("schema") == HLR:
+            verify(path)
+            return load_drawing(Path(path) / "drawing.json")
 
         return read_package(path, layout=layout)
     return load_drawing(path, layout=layout)
@@ -279,7 +288,7 @@ def evaluate(
         else "consistent"
     )
     issues = [dict(i, message=clean(i["message"])) for i in issues]
-    return dict(
+    result = dict(
         schema="inkaxis/review-1",
         status=status,
         reference=reference.get("id"),
@@ -301,3 +310,22 @@ def evaluate(
         requires_teacher=True,
         manufacturing_release=False,
     )
+
+    from .grading import grade
+
+    rated = grade(reference, candidate, result)
+    rated["summary"] = clean(rated["summary"])
+    for row in rated["deductions"] + rated["review_items"]:
+        row["feedback"] = clean(row["feedback"])
+    if rated["status"] == "unscorable" and candidate.get("source", {}).get("calibrated") is False:
+        rated["summary"] = "请在比例设置中填写外轮廓实际宽度，再重新批改。"
+    if (
+        rated["status"] == "graded"
+        and candidate.get("source", {}).get("kind") == "scan"
+        and rated["deductions"]
+    ):
+        rated["summary"] = (
+            f"本题{rated['score']:g}分，共{len(rated['deductions'])}处扣分。先改{rated['deductions'][0]['title']}。"
+        )
+    result.update(grade=rated, score=rated["score"])
+    return result

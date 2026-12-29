@@ -1,0 +1,200 @@
+{
+  "id": "三孔定位板",
+  "units": "mm",
+  "views": [
+    {
+      "id": "main",
+      "role": "front",
+      "curves": [
+        {
+          "id": "E1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              0
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "E2",
+          "points": [
+            [
+              100,
+              0
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "E3",
+          "points": [
+            [
+              100,
+              60
+            ],
+            [
+              0,
+              60
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "E4",
+          "points": [
+            [
+              0,
+              60
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "layer": "visible"
+        }
+      ],
+      "circles": [
+        {
+          "id": "H1",
+          "center": [
+            20,
+            40
+          ],
+          "diameter": 12,
+          "layer": "visible"
+        },
+        {
+          "id": "H2",
+          "center": [
+            50,
+            30
+          ],
+          "diameter": 20,
+          "layer": "visible"
+        },
+        {
+          "id": "H3",
+          "center": [
+            80,
+            20
+          ],
+          "diameter": 10,
+          "layer": "visible"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "D1",
+          "kind": "diameter",
+          "target": "H1",
+          "targets": [
+            "H1"
+          ],
+          "text": "Ø12",
+          "value": 12,
+          "measured": 12,
+          "anchor": [
+            20,
+            40
+          ],
+          "text_position": [
+            31,
+            50
+          ]
+        },
+        {
+          "id": "D2",
+          "kind": "diameter",
+          "target": "H2",
+          "targets": [
+            "H2"
+          ],
+          "text": "Ø20",
+          "value": 20,
+          "measured": 20,
+          "anchor": [
+            50,
+            30
+          ],
+          "text_position": [
+            62,
+            43
+          ]
+        },
+        {
+          "id": "D3",
+          "kind": "diameter",
+          "target": "H3",
+          "targets": [
+            "H3"
+          ],
+          "text": "Ø10",
+          "value": 10,
+          "measured": 10,
+          "anchor": [
+            80,
+            20
+          ],
+          "text_position": [
+            92,
+            14
+          ]
+        },
+        {
+          "id": "D4",
+          "kind": "linear",
+          "axis": "x",
+          "text": "100",
+          "value": 100,
+          "measured": 100,
+          "points": [
+            [
+              0,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "text_position": [
+            50,
+            74
+          ]
+        },
+        {
+          "id": "D5",
+          "kind": "linear",
+          "axis": "y",
+          "text": "60",
+          "value": 60,
+          "measured": 60,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              60
+            ]
+          ],
+          "text_position": [
+            -16,
+            30
+          ]
+        }
+      ]
+    }
+  ]
+}

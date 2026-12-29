@@ -30,6 +30,7 @@ from inkaxis.nx75.native import (
 from inkaxis.nx75.native.exchange.plot import export_plot
 from inkaxis.nx75.native.prepare import ARCHIVE_SHA, KP08_SHA, nx_environment
 
+from ..constraints import from_native
 from . import NX_RECIPE, PROJECT_URL, nx_features, nx_links, nx_reverse, nx_rules
 from .nx_audit import layout, proposal_checks, read, reconcile, require
 from .storage import atomic_json, digest, writer
@@ -142,10 +143,7 @@ def analyse(source, job, env, step=None):
     if overview:
         summary["scope"] = "assembly_envelope"
     summary["dimensions"] = [
-        {
-            k: d.get(k)
-            for k in ("id", "label", "view", "measurements", "placed", "state")
-        }
+        {k: d.get(k) for k in ("id", "label", "view", "measurements", "placed", "state")}
         for d in plan["dimensions"]
     ]
     return step, read(job / "quiddity.json"), summary
@@ -286,17 +284,13 @@ def draw_part(source, job, out, title, step, q, intent):
         axial.KIND,
         contour.KIND,
     ):
-        family = {part.KIND: part for part in (block, turning, prism, axial, contour)}[
-            intent["route"]
-        ]
+        family = {part.KIND: part for part in (block, turning, prism, axial, contour)}[intent["route"]]
         evidence = native_sheet.convert(
             HOME,
             source,
             native,
             step,
-            lambda bodies: (on_view if family is contour else family).plan(
-                step, spec, bodies
-            ),
+            lambda bodies: (on_view if family is contour else family).plan(step, spec, bodies),
             family.KIND,
         )
         decoded = (
@@ -389,9 +383,7 @@ def export_sheets(out, name, native):
                 z.write(out / "profile.dxf", "profile.dxf")
     shutil.copyfile(out / "sheet-1.dxf", out / "drawing.dxf")
     if (out / "profile.dxf").is_file():
-        attach_profile(
-            out / "drawing.pdf", out / "profile.dxf", out / "with-profile.pdf"
-        )
+        attach_profile(out / "drawing.pdf", out / "profile.dxf", out / "with-profile.pdf")
     with pymupdf.open(out / "drawing.pdf") as document:
         require(len(document) == len(native["sheets"]) > 0, "Missing PDF page")
         for i, page in enumerate(document, 1):
@@ -479,15 +471,10 @@ def feature_graph(step, q, draft, native, intent):
         if proposal["status"] == "replace":
             require(
                 set(proposal["require"]) <= {r["id"] for r in rows}
-                and any(
-                    v["id"] == proposal["view"] and v["hatches"]
-                    for v in native["views"]
-                ),
+                and any(v["id"] == proposal["view"] and v["hatches"] for v in native["views"]),
                 "Unresolved through-to-pocket proposal",
             )
-            links.extend(
-                [proposal["candidate"], "resolved_by", k] for k in proposal["require"]
-            )
+            links.extend([proposal["candidate"], "resolved_by", k] for k in proposal["require"])
     annotations = nx_links.build(step, native, intent)
     reverse = nx_reverse.build(step, q, intent, native, annotations)
     return {
@@ -625,14 +612,10 @@ def review(step, draft, graph):
             }
         )
     if coverage["mode"] != "solid_verified" and not issues:
-        issues.append(
-            {"code": "shape_review", "message": "尺寸已核对，仍需验证完整实体。"}
-        )
+        issues.append({"code": "shape_review", "message": "尺寸已核对，仍需验证完整实体。"})
     for rule in graph["rule_checks"]["rules"]:
         if rule["status"] == "review":
-            issues.append(
-                {"code": "drawing_rule", "message": rule["label"] + "需复核。"}
-            )
+            issues.append({"code": "drawing_rule", "message": rule["label"] + "需复核。"})
     return {
         "source_sha256": sha,
         "expected_source_sha256": sha,
@@ -700,9 +683,7 @@ def convert(args, env):
             )
         if (job / "profiles.json").is_file():
             step["clamp"] = read(job / "profiles.json")
-            step["volume_sum_mm3"] = step["clamp"]["reconstruction"][
-                "source_volume_mm3"
-            ]
+            step["volume_sum_mm3"] = step["clamp"]["reconstruction"]["source_volume_mm3"]
             atomic_json(job / "step.json", step)
         elif not step["closed_solid"] and not step.get("body_bounds_mm"):
             raise generic.Rejected("无法确认 STEP 中的实体全部闭合且有效，未生成图纸。")
@@ -710,11 +691,7 @@ def convert(args, env):
     step["geometry_only"] = True
     step["view_annotations"] = 6
     intent = nx_features.inventory(step, q, draft)
-    if (
-        intent["route"] == "generic"
-        and step.get("closed_solid")
-        and not step.get("round_stock")
-    ):
+    if intent["route"] == "generic" and step.get("closed_solid") and not step.get("round_stock"):
         try:
             run_tool(
                 [OCCT, "-m", contour.__name__ + "_proof", source, job],
@@ -768,17 +745,16 @@ def convert(args, env):
             ("quiddity", q),
             ("draftwright", draft),
             ("feature-graph", graph),
+            ("constraints", from_native(native, graph, step)),
             ("upstream-review", report),
             ("nx-check", native),
         ):
             atomic_json(out / (name + ".json"), data)
-        files = {
-            p.name: {"sha256": digest(p), "bytes": p.stat().st_size}
-            for p in sorted(out.iterdir())
-        }
+        files = {p.name: {"sha256": digest(p), "bytes": p.stat().st_size} for p in sorted(out.iterdir())}
         require(digest(source) == sha, "Source changed during publication")
         manifest = {
             "schema": "step-drawing/1",
+            "constraints_schema": "inkaxis/constraints-1",
             "recipe": NX_RECIPE,
             "repository": PROJECT_URL,
             "source_sha256": sha,
@@ -805,9 +781,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     for name in ("source", "output", "offset", "part_name", "version", "parent"):
-        parser.add_argument(
-            name, nargs="?", type=Path if name in ("source", "output") else str
-        )
+        parser.add_argument(name, nargs="?", type=Path if name in ("source", "output") else str)
     parser.add_argument("--upstream-job", type=Path)
     args = parser.parse_args()
     try:
