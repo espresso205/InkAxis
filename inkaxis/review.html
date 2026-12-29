@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨衡工坊｜图纸复核</title><style>
+:root{--navy:#102a3b;--green:#007a75;--rust:#b6391d;--bg:#f3f6f6;--muted:#576d79;--edge:#dce5e6}
+*{box-sizing:border-box}body{font:14px/1.6 "Microsoft YaHei",system-ui;color:var(--navy);margin:0;background:var(--bg)}main,header>div{max-width:1360px;padding:0 4%;margin:auto}header{background:var(--navy);color:white;padding:17px 0}header div,.flex,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header b{letter-spacing:2px}header span{color:#93dace;font-size:12px}.end{margin-left:auto}main{padding-bottom:60px}button,select{background:white;padding:7px 13px;border:1px solid var(--edge);font:inherit;border-radius:6px;color:inherit;cursor:pointer}button.active,button:hover{border-color:var(--green);background:#e2f5f0;color:#006661}h1{font-size:27px;margin:23px 0 4px;letter-spacing:1px}h2{font-size:16px;margin:0}p{margin:4px 0;color:var(--muted)}.grid,.metrics{display:grid;gap:14px;margin:16px 0}.grid{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr)}.metrics{grid-template-columns:repeat(4,1fr)}article,section{border:1px solid var(--edge);border-radius:12px;background:white;padding:16px;min-width:0}section{padding:12px 18px}section strong{font:600 25px/1.45 Consolas,monospace;display:block}small{color:var(--muted);font-size:12px}.green{color:var(--green)}.red{color:var(--rust)}.screen{margin:12px 0;background-color:#f8fbfb;background-image:radial-gradient(#cbdadc .8px,transparent .9px);background-size:16px 16px;border-radius:8px;border:1px solid #d7e3e4;overflow:hidden}svg{width:100%;height:390px;display:block;touch-action:none;cursor:grab}svg:active{cursor:grabbing}svg *{vector-effect:non-scaling-stroke}svg circle{cursor:pointer}#issues{max-height:474px;overflow:auto;margin-top:12px;padding-right:4px}.issue{text-align:left;border-width:0 0 1px;border-radius:0;width:100%;padding:12px 10px}.issue small{display:block;margin-top:3px;overflow-wrap:anywhere}.issue b{margin-right:8px;font-size:12px}.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:#e8f2f0;color:var(--green)}.tag.red{background:#fff0e8;color:var(--rust)}nav{gap:5px}nav button{padding:5px 10px}#matrix{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;margin:10px 0}td,th{padding:9px 11px;text-align:left;border-bottom:1px solid #edf0f0}th{background:#f2f6f7;color:#506872;font-weight:500}tbody tr[data-i]{cursor:pointer}tbody tr:hover{background:#edf9f6}details{background:white;border:1px solid var(--edge);padding:14px 16px;border-radius:10px;margin:12px 0}summary{font-weight:600;cursor:pointer}#note{font-size:13px}textarea{font:inherit;width:100%;min-height:75px;margin:10px 0;border:1px solid var(--edge);border-radius:8px;padding:9px}a{color:#02716b}#status{font-size:13px}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:7px}section{padding:8px 11px}section strong{font-size:21px}article{padding:12px}svg{height:300px}h1{font-size:22px}header span{display:none}#issues{max-height:310px}#status{font-size:11px}}@media print{button,nav,select{display:none}#issues{max-height:none}.grid{display:block}body{background:white}article{break-inside:avoid}svg{height:270px}}
+</style>
+<header><div><b>◩ 墨衡工坊</b><span>INKAXIS / DRAWING REVIEW</span><div class="end" id="status"></div></div></header>
+<main><h1 id="title"></h1><p id="brief"></p><div id="metrics" class="metrics"></div>
+<div class="grid"><article><div class="flex"><select id="view" aria-label="切换视图"></select><nav id="mode" class="end"><button data-mode="both" class="active">叠图</button><button data-mode="a">答案</button><button data-mode="b">待评图</button></nav></div>
+<div class="screen"><svg id="art" xmlns="http://www.w3.org/2000/svg" aria-label="工程图几何叠加" role="img"></svg></div>
+<div class="flex"><span class="green">━ 答案</span><span class="red">┄ 待评图</span><small>滚轮缩放，拖动平移</small><nav class="end"><button id="minus">−</button><button id="plus">＋</button><button id="reset">复位</button></nav></div><p id="matrix"></p></article>
+<article><div class="flex"><h2>批改意见</h2><select class="end" aria-label="筛选意见" id="filter"><option value="">全部</option><option value="error">差异</option><option value="review">复核</option><option value="warning">提示</option></select></div><div id="issues"></div></article></div>
+<article><h2>逐圆对照</h2><p id="note"></p><div class="table" id="circles"></div></article>
+<details open><summary>标注核对单</summary><div class="table" id="dims"></div></details>
+<details><summary>课程评分建议与证据范围</summary><div id="points"></div></details>
+<details id="rulepane"><summary>图纸格式与NX原生校验</summary><div id="rules"></div></details>
+<article><h2>教师复核</h2><p>记录本题允许的替代表达、复核意见及返工要求。导出文件仅保存在当前设备。</p><textarea id="feedback" placeholder="请输入评语"></textarea><button id="export">导出评语与证据</button></article>
+<p style="margin-top:16px">几何与标注分数只反映可比项目。结果须由教师复核，不能作为制造放行或整套国标合规证明。</p></main>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($("packet").textContent),{a,b,report:r}=data,g=r.geometry,d=r.dimensions,ms=g.matches,h=r.circles,fmt=(n,p=2)=>n==null?'—':typeof n==='number'?+n.toFixed(p):Array.isArray(n)?'('+n.map(x=>fmt(x,p)).join('，')+')':n.center?'圆心'+fmt(n.center,p)+'，Ø'+fmt(n.diameter,p):typeof n==='object'?JSON.stringify(n):String(n),pct=n=>n==null?'—':fmt(n*100,2)+'%',names={top:'俯视图',front:'主视图',left:'左视图',right:'右视图',section:'剖视图',unknown:'指定视图',bottom:'仰视图',back:'后视图',detail:'局部视图'},lv={error:'差异',review:'复核',warning:'提示'},state={consistent:'已比项目一致',differences:'发现差异',review:'待复核',unscorable:'暂不评分'},field={quantity:'数量',value:'注值',through:'贯通',side:'开口方向',angle:'角度',through_diameter:'导孔直径',depth:'深度',diameter:'直径',linear:'线性尺寸',radius:'半径',chamfer:'倒角',bottom:'孔底',bore_diameter:'沉孔直径'};
+function el(t,p,s='',c=''){let o=document.createElement(t);o.textContent=s;if(c)o.className=c;p.append(o);return o}
+function table(p,labels,rows){let w=el('div',p,'','table'),t=el('table',w),tr=el('tr',el('thead',t));for(const s of labels)el('th',tr,s);const tb=el('tbody',t);for(const row of rows){let tr=el('tr',tb);for(let s of row)el('td',tr,s??'—')}return tb}
+const get=(a,id)=>a.views.find(x=>x.id===id)||{}, display=m=>names[get(a,m.ref).role||get(b,m.cand).role]||'视图';
+$('title').textContent=data.title;document.title=data.title+'｜墨衡工坊';$('brief').textContent=data.brief||[r.reference,r.candidate].join('  /  ');$('status').textContent=state[r.status]+'　'+(r.counts.error||0)+'项差异 · '+(r.counts.review||0)+'项复核';
+for(const [label,value,desc] of [['几何相似度',fmt(g.score),g.metrics.matched_views+'/'+g.metrics.reference_views+'个参考视图配对'],['圆面平均交并比',pct(h.mean_iou),(h.in_tolerance??'—')+'/'+h.reference+'个参考圆符合阈值'],['尺寸符合度',fmt(d.score),d.metrics.correct+'/'+d.metrics.comparable+'个可比字段正确'],['圆匹配F1',pct(h.f1),'按圆心、直径和已知线型']]){const s=el('section',$('metrics'));el('small',s,label);el('strong',s,value);el('small',s,desc)}
+$('note').textContent='点击圆或表格行定位。几何阈值'+r.settings.geometry_mm+'mm，尺寸阈值'+r.settings.dimension_mm+'mm。漏圆和多余圆的交并比按0计，同心圆分别计算。';
+let index=0,mode="both",focus=null,box=[0,0,1,1];const svg=$('art'),unit=[[1,0,0],[0,1,0]],xf=(p,M)=>M.map(([a,b,c])=>a*p[0]+b*p[1]+c);
+function draw(tag,attrs){let n=document.createElementNS(svg.namespaceURI,tag);for(let k in attrs)n.setAttribute(k,attrs[k]);svg.append(n);return n}
+function render(reset=true){let m=ms[index];svg.replaceChildren();if(!m){$('matrix').textContent='没有可比较的矢量视图。';return}
+$('view').value=index;let pts=[],rings=[],M=m.matrix||unit;const add=(key,V,X,color)=>{
+for(const s of [...V.curves||[],...V.circles||[]]){
+const pick=focus&&((focus[key+'_id']===s.id)||(focus[key+'_targets']||[]).includes(s.id)||(V.dimensions||[]).some(z=>z.id===focus[key+'_id']&&(z.target===s.id||z.pilot_target===s.id||(z.targets||[]).includes(s.id)))),outline=key==='cand',thin=s.layer==='center'||s.layer==='hatch',style={fill:"none",stroke:color,"stroke-width":pick?3.6:thin?1:!outline&&mode==="both"?3:1.6,"stroke-opacity":pick?1:thin?.63:.91,"stroke-dasharray":s.layer==='hidden'?'9 5':s.layer==='center'?'12 4 2 4':outline&&mode==='both'?'4 3':'none'};
+let obj;if(s.points){let pp=s.points.map(p=>xf(p,X));pts.push(...pp);if(mode==='both'||mode===(outline?'b':'a'))obj=draw("polyline",{...style,points:pp.map(p=>p[0]+','+(-p[1])).join(' ')})}
+else{let [x,y]=xf(s.center,X),rad=s.diameter/2;pts.push([x-rad,y-rad],[x+rad,y+rad]);if(mode==='both'||mode===(outline?'b':'a')){obj=draw("circle",{...style,cx:x,cy:-y,r:rad,fill:pick?'#f7be5944':'none'});obj.onclick=()=>{const pair=m.circles.find(q=>q[key]===s.id);if(pair)locate(index,{ref_id:pair.ref,cand_id:pair.cand})};if(pick)rings.push([x,-y,rad])}}
+if(obj){let label=document.createElementNS(svg.namespaceURI,'title');label.textContent=s.id+(s.diameter?' · Ø'+fmt(s.diameter,3):'');obj.append(label)}
+}};
+add("ref",get(a,m.ref),unit,"#008780");add("cand",get(b,m.cand),M,"#d65324");
+if(!pts.length)pts=[[0,0],[1,1]];
+let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(let [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,-y);y1=Math.max(y1,-y)}
+let pad=Math.max(x1-x0,y1-y0,5)*.095;
+if(reset)box=[x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad];
+for(let [x,y,z] of rings)draw("circle",{cx:x,cy:y,r:z+pad*.22,stroke:"#c68821","stroke-width":1.6,"stroke-dasharray":"3 3",fill:"none","pointer-events":"none"});
+if(focus){for(let key of ["ref","cand"]){if((mode==="a"&&key==="cand")||(mode==="b"&&key==="ref"))continue;
+let v=key==='ref'?get(a,m.ref):get(b,m.cand),dim=(v.dimensions||[]).find(x=>x.id===focus[key+'_id']);
+if(dim){let pp=dim.points||(dim.anchor?[dim.anchor]:[]);for(let p of pp){let [x,y]=xf(p,key==='ref'?unit:M);draw('circle',{cx:x,cy:-y,r:pad*.18,fill:"#ecad2e",stroke:"#754f13"})}
+if(pp.length===2)draw("line",{x1:xf(pp[0],key==='ref'?unit:M)[0],y1:-xf(pp[0],key==='ref'?unit:M)[1],x2:xf(pp[1],key==='ref'?unit:M)[0],y2:-xf(pp[1],key==='ref'?unit:M)[1],stroke:"#d8991a","stroke-width":2})}}}
+update();$('matrix').textContent=m.matrix?'旋转'+fmt(m.rotation_deg)+'°　平移('+fmt(M[0][2],3)+', '+fmt(M[1][2],3)+')mm　'+(m.mirrored?'镜像':'刚体配准')+(m.ambiguous?' · 配准待核实':''):'未配对视图';
+}
+function update(){svg.setAttribute("viewBox",box.join(" "))}
+function zoom(k){box=[box[0]+box[2]*(1-k)/2,box[1]+box[3]*(1-k)/2,box[2]*k,box[3]*k];update()}
+function locate(i,o){let changed=index!==i;index=i;focus=o;render(changed)}
+ms.forEach((m,i)=>el('option',$('view'),display(m)+' · '+(m.ref||m.cand)).value=i);
+$('view').onchange=e=>{index=+e.target.value;focus=null;render()};$('plus').onclick=()=>zoom(.76);$('minus').onclick=()=>zoom(1.32);$('reset').onclick=()=>{focus=null;render()};
+$('mode').onclick=e=>{if(!e.target.dataset.mode)return;mode=e.target.dataset.mode;for(let n of $('mode').children)n.classList.toggle("active",n===e.target);render(false)};
+svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.88)};let drag;
+svg.onpointerdown=e=>{if(e.target.nodeName==='circle')return;svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+svg.onpointermove=e=>{if(!drag)return;const k=svg.getScreenCTM().a;box[0]-=(e.clientX-drag[0])/k;box[1]-=(e.clientY-drag[1])/k;drag=[e.clientX,e.clientY];update()};svg.onpointerup=svg.onpointercancel=()=>drag=null;
+function renderIssues(){let root=$('issues');root.replaceChildren();let items=r.issues.filter(x=>!$('filter').value||x.severity===$('filter').value);
+if(!items.length)el('p',root,'此分类下没有待处理的意见。');for(const o of items){
+let i=ms.findIndex(m=>m.ref&&m.ref===o.ref_view||m.cand&&m.cand===o.cand_view),t=el("button",root,"","issue");el("b",t,lv[o.severity],o.severity==='error'?'red':'green');el("span",t,o.message);
+el("small",t,[(i>=0?display(ms[i]):''),o.ref_id||o.cand_id,o.other_controls?.map(x=>x.view+' / '+x.id).join('、'),field[o.field],o.expected!=null?'应为'+fmt(o.expected,3):'',o.actual!=null?'读到'+fmt(o.actual,3):''].filter(Boolean).join(" · "));
+t.onclick=()=>{for(let s of root.children)s.classList.remove('active');t.classList.add('active');if(i>=0)locate(i,o)} }}
+$('filter').onchange=renderIssues;renderIssues();
+function link(rows,objs){[...rows.children].forEach((tr,i)=>{tr.dataset.i=i;tr.onclick=()=>{locate(objs[i][0],objs[i][1]);$('view').scrollIntoView({behavior:'smooth',block:'center'})}})}
+let rows=[],objs=[];ms.forEach((m,i)=>{for(let z of m.circles){rows.push([display(m),z.ref||"多画",z.cand||"漏画",fmt(z.ref_diameter??get(a,m.ref).circles?.find(x=>x.id===z.ref)?.diameter,3),fmt(z.cand_diameter??get(b,m.cand).circles?.find(x=>x.id===z.cand)?.diameter,3),fmt(z.center_error,3),fmt(z.diameter_error,3),pct(z.disk_iou)]);objs.push([i,{ref_id:z.ref,cand_id:z.cand}])}});
+link(table($('circles'),['视图','参考圆','待评圆','参考Ø','待评Ø','圆心差/mm','直径差/mm','交并比'],rows),objs);
+let ds=d.matches.flatMap(q=>(q.fields||[]).map(z=>[q.ref_view,q.ref_text||q.ref_id,q.cand_text||q.cand_id,field[z.field]||z.field,fmt(z.expected),fmt(z.actual),fmt(z.measured,3),z.status==='ok'?'符合':z.status==='review'?'待核':'差异']));
+table($('dims'),['参考视图','参考标注','待评标注','项目','应为','读到','实测','核对'],ds);
+el('p',$('dims'),'缺失项见批改意见。未能解析或定位的尺寸不计为正确。');
+let pp=$('points');el('p',pp,'暂计'+r.rubric.earned+'分，另有'+r.rubric.pending+'分待核。教师确认前不生成最终成绩。');table(pp,['本课指标','权重','暂计'],r.rubric.items.map(v=>[v.label,v.weight,v.points??'人工核对']));
+el('p',pp,'课堂建议量表尚未经过教师盲评校准。视图范围、标注等效性和投影关系需按题目要求复核。');
+let nr=$("rules"),map={native_coverage:'可追溯特征比例',frame_clearance:'图框余量/mm',view_fill:'视图外接框占比',sheet_format:'图幅',view_bounds:'视图边界',stroke_ratio:'线宽比',vector_page:'矢量图元',section_evidence:'剖切标识'},ok={not_applicable:'不适用',passed:'通过',pass:'通过',warning:'提示',review:'待核',pending:'待核',failed:'差异'};
+if(r.nx)el('p',nr,'NX'+r.nx.version+' · '+(r.nx.status==='mechanical_checks_passed'?'机械检查通过':'出图待修订')+' · '+r.nx.native_dimensions+'项原生尺寸，按本题分区选取。');
+table(nr,['核查项目','依据','读数','状态'],[...r.rules.map(v=>[map[v.code]||v.code,'课程规则',fmt(v.actual,4),ok[v.status]]),...(r.nx?.rules||[]).map(v=>[v.label,(v.standard||'')+' '+(v.clause||''),'—',ok[v.status]||v.status])]);
+$('export').onclick=()=>{let n=document.createElement('a');n.href=URL.createObjectURL(new Blob([JSON.stringify({title:data.title,comment:$('feedback').value,report:r},null,2)],{type:'application/json'}));n.download='InkAxis-review.json';n.click();setTimeout(()=>URL.revokeObjectURL(n.href),1500)};
+index=Math.max(0,ms.findIndex(m=>m.circles?.length));let first=r.issues.find(o=>o.severity==="error"&&o.ref_view);if(first){index=Math.max(0,ms.findIndex(m=>m.ref===first.ref_view));focus=first}render();
+</script></html>

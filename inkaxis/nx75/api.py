@@ -1,4 +1,5 @@
 """Public NX boundary. Only conversion and preflight require Windows/NX."""
+
 import json
 import os
 from pathlib import Path
@@ -24,12 +25,21 @@ def _invoke(home, scratch, *args):
     home = home or os.getenv("CAD_NX75_HOME")
     if not home:
         raise ValueError("请设置CAD_NX75_HOME或传入--home，指向已配置的NX7.5工具目录。")
-    env = dict(os.environ, CAD_NX75_HOME=str(Path(home).resolve(strict=True)),
-               PYTHONUTF8="1", INKAXIS_SCRATCH=str(scratch),
-               INKAXIS_OCCT_PYTHON=os.getenv("INKAXIS_OCCT_PYTHON", sys.executable),
-               PYTHONPATH=str(Path(__file__).resolve().parents[2]))
-    result = subprocess.run([sys.executable, "-m", "inkaxis.nx75.worker", *map(str, args)],
-                            cwd=scratch, env=env, stdin=subprocess.DEVNULL, check=False)
+    env = dict(
+        os.environ,
+        CAD_NX75_HOME=str(Path(home).resolve(strict=True)),
+        PYTHONUTF8="1",
+        INKAXIS_SCRATCH=str(scratch),
+        INKAXIS_OCCT_PYTHON=os.getenv("INKAXIS_OCCT_PYTHON", sys.executable),
+        PYTHONPATH=str(Path(__file__).resolve().parents[2]),
+    )
+    result = subprocess.run(
+        [sys.executable, "-m", "inkaxis.nx75.worker", *map(str, args)],
+        cwd=scratch,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        check=False,
+    )
     if result.returncode:
         detail = "NX拒绝出图" if result.returncode == 3 else "NX任务失败"
         raise RuntimeError(f"{detail}，返回码{result.returncode}。工作目录为{scratch}")
@@ -55,17 +65,17 @@ def convert(source, output, *, title="PART", home=None, scratch=None, keep=False
     source = Path(source).resolve(strict=True)
     if source.suffix.lower() not in {".stp", ".step"} or not source.is_file():
         raise ValueError("输入必须为STEP或STP文件。")
-    if not title.strip() or len(title)>48 or any(c in title for c in '\n\r\\/:*?"<>|'):
+    if not title.strip() or len(title) > 48 or any(c in title for c in '\n\r\\/:*?"<>|'):
         raise ValueError("标题长度为1至48个字符，不能含路径符号。")
     stage = Path(tempfile.mkdtemp(prefix="ia-", dir=_root(scratch)))
     sha = digest(source)
     staged = stage / (sha + ".step")
     shutil.copyfile(source, staged)
-    _invoke(home, stage, staged, stage/"out", "0", title, "--upstream-job", stage/"job")
+    _invoke(home, stage, staged, stage / "out", "0", title, "--upstream-job", stage / "job")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         final = Path(temp) / "drawing"
-        shutil.copytree(stage/"out", final)
+        shutil.copytree(stage / "out", final)
         manifest = verify(final, source)
         if output.exists():
             raise FileExistsError(output)

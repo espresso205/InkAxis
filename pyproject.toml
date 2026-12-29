@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkaxis"
+version = "0.1.0"
+description = "墨衡工坊｜NX7.5出图与工程制图对照评测"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "ezdxf>=1.4,<2", "pymupdf>=1.26,<3", "shapely>=2.0,<3"]
+
+[project.optional-dependencies]
+nx = ["cadquery-ocp-novtk==7.9.3.1.1", "simplecadapi==2.3.0.post1", "pillow>=10"]
+
+[project.scripts]
+inkaxis = "inkaxis.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["inkaxis*"]
+
+[tool.setuptools.package-data]
+"inkaxis" = ["*.html"]
+"inkaxis.nx75.native" = ["*.cs", "assembly/*.cs", "mount/*.cs", "mount/*.ps1"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"

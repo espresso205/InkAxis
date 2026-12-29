@@ -1,0 +1,41 @@
+[
+  {
+    "title": "沉孔深度与虚线",
+    "reference": "bracket.json",
+    "candidate": "homework.json"
+  },
+  {
+    "title": "尺寸替换与漏标",
+    "reference": "answer.dxf",
+    "candidate": "labels.dxf",
+    "ref_layout": "drawing.json",
+    "cand_layout": "drawing.json"
+  },
+  {
+    "title": "视图换序与坐标旋转",
+    "reference": "bracket.json",
+    "candidate": "rotated.json"
+  },
+  {
+    "title": "左右件镜像",
+    "reference": "bracket.json",
+    "candidate": "mirror.json"
+  },
+  {
+    "title": "只有轮廓的作业",
+    "reference": "bracket.json",
+    "candidate": "unreadable.json"
+  },
+  {
+    "title": "六孔板正例",
+    "reference": "answer.dxf",
+    "candidate": "nx-good.json",
+    "ref_layout": "drawing.json"
+  },
+  {
+    "title": "偏心与漏孔",
+    "reference": "answer.dxf",
+    "candidate": "nx-bad.json",
+    "ref_layout": "drawing.json"
+  }
+]

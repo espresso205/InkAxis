@@ -1,0 +1,639 @@
+{
+  "id": "real-plate",
+  "units": "mm",
+  "views": [
+    {
+      "id": "IX75_FRONT",
+      "role": "unknown",
+      "page": 1,
+      "curves": [
+        {
+          "id": "dxf-8FD",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.1749909999999986,
+              63.17500750000002
+            ],
+            [
+              103.17498099999999,
+              63.17500750000002
+            ]
+          ]
+        },
+        {
+          "id": "dxf-8FE",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              103.17498099999999,
+              3.1749880000000132
+            ],
+            [
+              103.17498099999999,
+              63.17500750000002
+            ]
+          ]
+        },
+        {
+          "id": "dxf-8FF",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.1749909999999986,
+              3.1749880000000132
+            ],
+            [
+              103.17498099999999,
+              3.1749880000000132
+            ]
+          ]
+        },
+        {
+          "id": "dxf-900",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.1749909999999986,
+              3.1749880000000132
+            ],
+            [
+              3.1749909999999986,
+              63.17500750000002
+            ]
+          ]
+        }
+      ],
+      "circles": [
+        {
+          "id": "dxf-901",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            88.17378247336721,
+            49.176196722536865
+          ],
+          "diameter": 7.998204098919443,
+          "fit_error_mm": 0.0052407530048688145,
+          "source_ids": [
+            "dxf-901",
+            "dxf-902",
+            "dxf-903",
+            "dxf-904"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-905",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            15.173784823100723,
+            49.17619567301939
+          ],
+          "diameter": 7.998195604119592,
+          "fit_error_mm": 0.005238511491915787,
+          "source_ids": [
+            "dxf-905",
+            "dxf-906",
+            "dxf-907",
+            "dxf-908"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-909",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            45.17166477830882,
+            33.17833729639317
+          ],
+          "diameter": 21.995069303092343,
+          "fit_error_mm": 0.01439935547363902,
+          "source_ids": [
+            "dxf-909",
+            "dxf-90A",
+            "dxf-90B",
+            "dxf-90C"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-90D",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            69.17408587317311,
+            25.175903578625977
+          ],
+          "diameter": 5.998646786790454,
+          "fit_error_mm": 0.003925982660543337,
+          "source_ids": [
+            "dxf-90D",
+            "dxf-90E",
+            "dxf-90F",
+            "dxf-910"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-911",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            88.17378351591374,
+            13.176212743882667
+          ],
+          "diameter": 7.998205605559406,
+          "fit_error_mm": 0.005233522180283057,
+          "source_ids": [
+            "dxf-911",
+            "dxf-912",
+            "dxf-913",
+            "dxf-914"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-915",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            15.173785865651164,
+            13.176211694380882
+          ],
+          "diameter": 7.998197110758617,
+          "fit_error_mm": 0.005231280657299386,
+          "source_ids": [
+            "dxf-915",
+            "dxf-916",
+            "dxf-917",
+            "dxf-918"
+          ],
+          "inferred": true
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "LENGTH",
+          "value": 100,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 100,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              3.1750000000000043,
+              63.17500000000001
+            ],
+            [
+              103.17500000000001,
+              63.17500000000001
+            ]
+          ],
+          "text": "100"
+        },
+        {
+          "id": "WIDTH",
+          "value": 60,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 60,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              3.1750000000000043,
+              3.1750000000000114
+            ],
+            [
+              3.1750000000000043,
+              63.17500000000001
+            ]
+          ],
+          "text": "60"
+        },
+        {
+          "id": "X_1",
+          "value": 12,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 12,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              3.1750000000000043,
+              63.17500000000001
+            ],
+            [
+              15.175000000000004,
+              49.17500000000001
+            ]
+          ],
+          "text": "12"
+        },
+        {
+          "id": "X_2",
+          "value": 30,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 30,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              15.175000000000004,
+              49.17500000000001
+            ],
+            [
+              45.175000000000004,
+              33.17500000000001
+            ]
+          ],
+          "text": "30"
+        },
+        {
+          "id": "X_3",
+          "value": 24,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 24,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              45.175000000000004,
+              33.17500000000001
+            ],
+            [
+              69.17500000000001,
+              25.17500000000001
+            ]
+          ],
+          "text": "24"
+        },
+        {
+          "id": "X_4",
+          "value": 19,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 19,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              69.17500000000001,
+              25.17500000000001
+            ],
+            [
+              88.17500000000001,
+              49.17500000000001
+            ]
+          ],
+          "text": "19"
+        },
+        {
+          "id": "Y_1",
+          "value": 10,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 10,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              3.1750000000000043,
+              3.1750000000000114
+            ],
+            [
+              15.175000000000004,
+              13.175000000000011
+            ]
+          ],
+          "text": "10"
+        },
+        {
+          "id": "Y_2",
+          "value": 12,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 12,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              15.175000000000004,
+              13.175000000000011
+            ],
+            [
+              69.17500000000001,
+              25.17500000000001
+            ]
+          ],
+          "text": "12"
+        },
+        {
+          "id": "Y_3",
+          "value": 8,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 8,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              69.17500000000001,
+              25.17500000000001
+            ],
+            [
+              45.175000000000004,
+              33.17500000000001
+            ]
+          ],
+          "text": "8"
+        },
+        {
+          "id": "Y_4",
+          "value": 16,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 16,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              45.175000000000004,
+              33.17500000000001
+            ],
+            [
+              15.175000000000004,
+              49.17500000000001
+            ]
+          ],
+          "text": "16"
+        },
+        {
+          "id": "H1_D",
+          "value": 8,
+          "reference": false,
+          "native_type": "HoleDimension",
+          "measured": 8,
+          "kind": "diameter",
+          "anchor": [
+            15.175000000000004,
+            13.175000000000011
+          ],
+          "text": "4X ⌀8",
+          "through": true,
+          "target": "dxf-915"
+        },
+        {
+          "id": "H2_D",
+          "value": 6,
+          "reference": false,
+          "native_type": "HoleDimension",
+          "measured": 6,
+          "kind": "diameter",
+          "anchor": [
+            69.17500000000001,
+            25.17500000000001
+          ],
+          "text": "⌀6",
+          "through": true,
+          "target": "dxf-90D"
+        },
+        {
+          "id": "H3_D",
+          "value": 22,
+          "reference": false,
+          "native_type": "HoleDimension",
+          "measured": 22,
+          "kind": "diameter",
+          "anchor": [
+            45.175000000000004,
+            33.17500000000001
+          ],
+          "text": "⌀22",
+          "through": true,
+          "target": "dxf-909"
+        }
+      ],
+      "box": [
+        121.65,
+        349.65,
+        334.35,
+        482.35
+      ],
+      "scale": 2.0,
+      "dimensions_readable": true
+    }
+  ],
+  "warnings": [
+    "NX展平图仅取纸面粗线，细虚线、中心线、剖面线及文字需查原图。",
+    "尺寸来自NX重开记录。纸面文字遮挡、引线和通用技术说明另行复核。",
+    "跨框笔画已排除，请检查视图边界。",
+    "整圆由矢量笔画拟合，请按原图确认。",
+    "限定题目视图，其余视图未计入对照。IX75_A",
+    "使用真实NX出图的离线摘录，可用原始图包重算。"
+  ],
+  "source": {
+    "format": "dxf",
+    "mm_per_unit": 1.0,
+    "dxf_version": "AC1021",
+    "pages": [
+      {
+        "page": 1,
+        "layout": "Model"
+      }
+    ],
+    "counts": {
+      "filtered": 2245,
+      "partial": 2,
+      "outside": 4,
+      "fitted_fragments": 24,
+      "circles": 6,
+      "curves": 4,
+      "dimensions": 0,
+      "texts": 0,
+      "annotation_candidates": 0
+    },
+    "needs_review": true,
+    "kind": "nx75_snapshot",
+    "sha256": "5b117751214fcb195aa9e8b966d4ab635e85a3403ca7f190aa5aacd9bf54b351",
+    "dxf_sha256": "20138159499c9ee6366b53be349b5791e7c12a51c95421364e68ba769af9e287"
+  },
+  "sheet": {
+    "width": 420,
+    "height": 594,
+    "scale": 2.0,
+    "format": "A2"
+  },
+  "dimensions_readable": true,
+  "geometry_readable": true,
+  "projection": "first",
+  "dimensions": [],
+  "nx": {
+    "version": "7.5.0.32",
+    "total_features": 7,
+    "verified_features": 7,
+    "all_views": [
+      {
+        "id": "IX75_FRONT",
+        "box": [
+          121.65,
+          349.65,
+          334.35,
+          482.35
+        ]
+      },
+      {
+        "id": "IX75_A",
+        "box": [
+          121.65,
+          166.65,
+          334.35,
+          203.35
+        ]
+      }
+    ],
+    "status": "mechanical_checks_passed",
+    "issues": [],
+    "rules": [
+      {
+        "id": "sheet",
+        "standard": "GB/T 14689—2008",
+        "clause": "3.1、3.2",
+        "label": "基本图幅",
+        "status": "passed"
+      },
+      {
+        "id": "values",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.1–3.3",
+        "label": "名义值与显示精度",
+        "status": "passed"
+      },
+      {
+        "id": "unique",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.4",
+        "label": "同一尺寸要素重复标注筛查",
+        "status": "passed"
+      },
+      {
+        "id": "extension",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.1.1",
+        "label": "标注关联与投影测距",
+        "status": "passed"
+      },
+      {
+        "id": "diameter",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "5.2",
+        "label": "原生直径标注",
+        "status": "passed"
+      },
+      {
+        "id": "lettering",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.3.4",
+        "label": "尺寸数字与长线段干涉筛查",
+        "status": "passed"
+      },
+      {
+        "id": "repeat",
+        "standard": "GB/T 16675.2—2012",
+        "clause": "4.2.2",
+        "label": "相同结构数量",
+        "status": "passed"
+      },
+      {
+        "id": "section",
+        "standard": "GB/T 4458.6—2002",
+        "clause": "6.1",
+        "label": "剖视标识与剖面线",
+        "status": "passed"
+      }
+    ],
+    "feature_status": {
+      "direct": 6,
+      "derived": 1
+    },
+    "pages": [
+      {
+        "page": 1,
+        "size_mm": [
+          419.9996005588107,
+          594.000177001953
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 4,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 9.500019327799464,
+        "hidden_text_runs": 44,
+        "images": 0,
+        "issues": []
+      }
+    ],
+    "excluded_views": [
+      "IX75_A"
+    ],
+    "excluded_dims": [
+      "THICKNESS"
+    ],
+    "other_controls": [
+      {
+        "id": "THICKNESS",
+        "value": 12,
+        "view": "IX75_A",
+        "type": "VerticalDimension"
+      }
+    ],
+    "unresolved_dims": [],
+    "native_dimensions": 14,
+    "section_count": 1,
+    "manufacturing_release": false
+  }
+}

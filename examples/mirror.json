@@ -1,0 +1,547 @@
+{
+  "id": "counterbore",
+  "units": "mm",
+  "projection": "first",
+  "sheet": {
+    "width": 297,
+    "height": 210,
+    "format": "A4",
+    "scale": 1
+  },
+  "views": [
+    {
+      "id": "side",
+      "role": "left",
+      "box": [
+        180,
+        134,
+        236,
+        152
+      ],
+      "scale": 1,
+      "curves": [
+        {
+          "id": "frame",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              79,
+              8
+            ],
+            [
+              79,
+              26
+            ],
+            [
+              135,
+              26
+            ],
+            [
+              135,
+              8
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "wall",
+          "points": [
+            [
+              112,
+              26
+            ],
+            [
+              112,
+              19
+            ],
+            [
+              108,
+              19
+            ],
+            [
+              108,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "wall2",
+          "points": [
+            [
+              94,
+              26
+            ],
+            [
+              94,
+              19
+            ],
+            [
+              98,
+              19
+            ],
+            [
+              98,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "axis",
+          "points": [
+            [
+              103,
+              6
+            ],
+            [
+              103,
+              28
+            ]
+          ],
+          "layer": "center"
+        },
+        {
+          "id": "pin1",
+          "points": [
+            [
+              127,
+              8
+            ],
+            [
+              127,
+              26
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "pin2",
+          "points": [
+            [
+              121,
+              8
+            ],
+            [
+              121,
+              26
+            ]
+          ],
+          "layer": "hidden"
+        }
+      ],
+      "dimensions": [],
+      "circles": []
+    },
+    {
+      "id": "plan",
+      "role": "top",
+      "box": [
+        40,
+        45,
+        136,
+        101
+      ],
+      "scale": 1,
+      "curves": [
+        {
+          "id": "outline",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              39,
+              8
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              55,
+              64
+            ],
+            [
+              135,
+              64
+            ],
+            [
+              135,
+              8
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "axis",
+          "points": [
+            [
+              133,
+              32
+            ],
+            [
+              45,
+              32
+            ]
+          ],
+          "layer": "center"
+        }
+      ],
+      "circles": [
+        {
+          "id": "rimA",
+          "center": [
+            115,
+            32
+          ],
+          "diameter": 18,
+          "layer": "visible"
+        },
+        {
+          "id": "boreA",
+          "center": [
+            115,
+            32
+          ],
+          "diameter": 10,
+          "layer": "visible"
+        },
+        {
+          "id": "rimB",
+          "center": [
+            67,
+            32
+          ],
+          "diameter": 18,
+          "layer": "visible"
+        },
+        {
+          "id": "boreB",
+          "center": [
+            67,
+            32
+          ],
+          "diameter": 10,
+          "layer": "visible"
+        },
+        {
+          "id": "pin",
+          "center": [
+            93,
+            53
+          ],
+          "diameter": 6,
+          "layer": "visible"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "cb",
+          "kind": "diameter",
+          "text": "2-Ø18深7 Ø10通",
+          "targets": [
+            "rimA",
+            "rimB"
+          ]
+        },
+        {
+          "id": "key",
+          "kind": "diameter",
+          "text": "Ø6通",
+          "target": "pin"
+        },
+        {
+          "id": "origin",
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              115,
+              8
+            ]
+          ],
+          "value": 20,
+          "text": "20"
+        },
+        {
+          "id": "pitch",
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              115,
+              8
+            ],
+            [
+              67,
+              8
+            ]
+          ],
+          "value": 48,
+          "text": "48"
+        },
+        {
+          "id": "width",
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              135,
+              64
+            ]
+          ],
+          "value": 56,
+          "text": "56"
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "role": "front",
+      "box": [
+        40,
+        134,
+        136,
+        152
+      ],
+      "scale": 1,
+      "curves": [
+        {
+          "id": "frame",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              39,
+              8
+            ],
+            [
+              39,
+              26
+            ],
+            [
+              135,
+              26
+            ],
+            [
+              135,
+              8
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "edge",
+          "points": [
+            [
+              55,
+              8
+            ],
+            [
+              55,
+              26
+            ]
+          ],
+          "layer": "visible"
+        },
+        {
+          "id": "cb0",
+          "points": [
+            [
+              124,
+              26
+            ],
+            [
+              124,
+              19
+            ],
+            [
+              120,
+              19
+            ],
+            [
+              120,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "cbR0",
+          "points": [
+            [
+              106,
+              26
+            ],
+            [
+              106,
+              19
+            ],
+            [
+              110,
+              19
+            ],
+            [
+              110,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "axis0",
+          "points": [
+            [
+              115,
+              6
+            ],
+            [
+              115,
+              28
+            ]
+          ],
+          "layer": "center"
+        },
+        {
+          "id": "cb1",
+          "points": [
+            [
+              76,
+              26
+            ],
+            [
+              76,
+              19
+            ],
+            [
+              72,
+              19
+            ],
+            [
+              72,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "cbR1",
+          "points": [
+            [
+              58,
+              26
+            ],
+            [
+              58,
+              19
+            ],
+            [
+              62,
+              19
+            ],
+            [
+              62,
+              8
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "axis1",
+          "points": [
+            [
+              67,
+              6
+            ],
+            [
+              67,
+              28
+            ]
+          ],
+          "layer": "center"
+        },
+        {
+          "id": "pin39",
+          "points": [
+            [
+              96,
+              8
+            ],
+            [
+              96,
+              26
+            ]
+          ],
+          "layer": "hidden"
+        },
+        {
+          "id": "pin45",
+          "points": [
+            [
+              90,
+              8
+            ],
+            [
+              90,
+              26
+            ]
+          ],
+          "layer": "hidden"
+        }
+      ],
+      "circles": [],
+      "dimensions": [
+        {
+          "id": "length",
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              39,
+              8
+            ]
+          ],
+          "value": 96,
+          "text": "96"
+        },
+        {
+          "id": "thick",
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              135,
+              8
+            ],
+            [
+              135,
+              26
+            ]
+          ],
+          "value": 18,
+          "text": "18"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

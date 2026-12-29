@@ -1,0 +1,603 @@
+{
+  "id": "real-plate-error",
+  "units": "mm",
+  "views": [
+    {
+      "id": "IX75_TOP",
+      "role": "unknown",
+      "page": 1,
+      "curves": [
+        {
+          "id": "dxf-A1D",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.174995999999993,
+              63.174992
+            ],
+            [
+              103.174997,
+              63.174992
+            ]
+          ]
+        },
+        {
+          "id": "dxf-A1E",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              103.174997,
+              3.1749934999999994
+            ],
+            [
+              103.174997,
+              63.174992
+            ]
+          ]
+        },
+        {
+          "id": "dxf-A1F",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.174995999999993,
+              3.1749934999999994
+            ],
+            [
+              103.174997,
+              3.1749934999999994
+            ]
+          ]
+        },
+        {
+          "id": "dxf-A20",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "points": [
+            [
+              3.174995999999993,
+              3.1749934999999994
+            ],
+            [
+              3.174995999999993,
+              63.174992
+            ]
+          ]
+        }
+      ],
+      "circles": [
+        {
+          "id": "dxf-A21",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            90.17363662308024,
+            49.176362058500324
+          ],
+          "diameter": 8.997966615372901,
+          "fit_error_mm": 0.005893399287079326,
+          "source_ids": [
+            "dxf-A21",
+            "dxf-A22",
+            "dxf-A23",
+            "dxf-A24"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-A25",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            15.17378594828967,
+            49.17621375021266
+          ],
+          "diameter": 7.998200430010122,
+          "fit_error_mm": 0.005234550228546908,
+          "source_ids": [
+            "dxf-A25",
+            "dxf-A26",
+            "dxf-A27",
+            "dxf-A28"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-A29",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            45.17166498683963,
+            33.17832868524764
+          ],
+          "diameter": 21.995060357255795,
+          "fit_error_mm": 0.014399660598995112,
+          "source_ids": [
+            "dxf-A29",
+            "dxf-A2A",
+            "dxf-A2B",
+            "dxf-A2C"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-A2D",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            88.17378376610833,
+            13.176206257395474
+          ],
+          "diameter": 7.998214691994931,
+          "fit_error_mm": 0.005236553377649056,
+          "source_ids": [
+            "dxf-A2D",
+            "dxf-A2E",
+            "dxf-A2F",
+            "dxf-A30"
+          ],
+          "inferred": true
+        },
+        {
+          "id": "dxf-A31",
+          "source_layer": "NX_50",
+          "linetype": "Continuous",
+          "layer": "visible",
+          "width_mm": 0.5,
+          "center": [
+            15.173785436678003,
+            13.176206255012774
+          ],
+          "diameter": 7.9982102531931805,
+          "fit_error_mm": 0.005237505671678466,
+          "source_ids": [
+            "dxf-A31",
+            "dxf-A32",
+            "dxf-A33",
+            "dxf-A34"
+          ],
+          "inferred": true
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "SIZE_Y",
+          "value": 60,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 60,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              3.1750000000000043,
+              3.1750000000000114
+            ],
+            [
+              3.1750000000000043,
+              63.17500000000001
+            ]
+          ],
+          "text": "60"
+        },
+        {
+          "id": "HOLE_XY_X_1",
+          "value": 12,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 12,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              3.1750000000000043,
+              63.17500000000001
+            ],
+            [
+              15.175000000000004,
+              49.17500000000001
+            ]
+          ],
+          "text": "12"
+        },
+        {
+          "id": "HOLE_XY_X_2",
+          "value": 30,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 30,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              15.175000000000004,
+              49.17500000000001
+            ],
+            [
+              45.175000000000004,
+              33.17500000000001
+            ]
+          ],
+          "text": "30"
+        },
+        {
+          "id": "HOLE_XY_X_3",
+          "value": 43,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 43,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              45.175000000000004,
+              33.17500000000001
+            ],
+            [
+              88.17500000000001,
+              13.175000000000011
+            ]
+          ],
+          "text": "43"
+        },
+        {
+          "id": "HOLE_XY_X_4",
+          "value": 2.00000000000001,
+          "reference": false,
+          "native_type": "HorizontalDimension",
+          "measured": 2.00000000000001,
+          "kind": "linear",
+          "axis": "x",
+          "points": [
+            [
+              88.17500000000001,
+              13.175000000000011
+            ],
+            [
+              90.17500000000001,
+              49.17500000000001
+            ]
+          ],
+          "text": "2"
+        },
+        {
+          "id": "HOLE_XY_Y_5",
+          "value": 10,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 10,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              3.1750000000000043,
+              3.1750000000000114
+            ],
+            [
+              15.175000000000004,
+              13.175000000000011
+            ]
+          ],
+          "text": "10"
+        },
+        {
+          "id": "HOLE_XY_Y_6",
+          "value": 20,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 20,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              15.175000000000004,
+              13.175000000000011
+            ],
+            [
+              45.175000000000004,
+              33.17500000000001
+            ]
+          ],
+          "text": "20"
+        },
+        {
+          "id": "HOLE_XY_Y_7",
+          "value": 16,
+          "reference": false,
+          "native_type": "VerticalDimension",
+          "measured": 16,
+          "kind": "linear",
+          "axis": "y",
+          "points": [
+            [
+              45.175000000000004,
+              33.17500000000001
+            ],
+            [
+              15.175000000000004,
+              49.17500000000001
+            ]
+          ],
+          "text": "16"
+        },
+        {
+          "id": "DIA_1",
+          "value": 8,
+          "reference": false,
+          "native_type": "HoleDimension",
+          "measured": 8,
+          "kind": "diameter",
+          "anchor": [
+            88.17500000000001,
+            13.175000000000011
+          ],
+          "text": "3X ⌀8 THRU",
+          "target": "dxf-A2D"
+        },
+        {
+          "id": "DIA_2",
+          "value": 22,
+          "reference": false,
+          "native_type": "DiameterDimension",
+          "measured": 22,
+          "kind": "diameter",
+          "anchor": [
+            45.175000000000004,
+            33.17500000000001
+          ],
+          "text": "⌀22 THRU",
+          "target": "dxf-A29"
+        },
+        {
+          "id": "DIA_3",
+          "value": 9,
+          "reference": false,
+          "native_type": "HoleDimension",
+          "measured": 9,
+          "kind": "diameter",
+          "anchor": [
+            90.17500000000001,
+            49.17500000000001
+          ],
+          "text": "⌀9 THRU",
+          "target": "dxf-A21"
+        }
+      ],
+      "box": [
+        200.15,
+        259.15,
+        412.85,
+        391.85
+      ],
+      "scale": 2.0,
+      "dimensions_readable": true
+    }
+  ],
+  "warnings": [
+    "NX展平图仅取纸面粗线，细虚线、中心线、剖面线及文字需查原图。",
+    "尺寸来自NX重开记录。纸面文字遮挡、引线和通用技术说明另行复核。",
+    "跨框笔画已排除，请检查视图边界。",
+    "整圆由矢量笔画拟合，请按原图确认。",
+    "限定题目视图，其余视图未计入对照。IX75_A、IX75_FRONT、IX75_LEFT",
+    "使用真实NX出图的离线摘录，可用原始图包重算。"
+  ],
+  "source": {
+    "format": "dxf",
+    "mm_per_unit": 1.0,
+    "dxf_version": "AC1021",
+    "pages": [
+      {
+        "page": 1,
+        "layout": "Model"
+      }
+    ],
+    "counts": {
+      "filtered": 2529,
+      "partial": 2,
+      "outside": 12,
+      "fitted_fragments": 20,
+      "circles": 5,
+      "curves": 4,
+      "dimensions": 0,
+      "texts": 0,
+      "annotation_candidates": 0
+    },
+    "needs_review": true,
+    "kind": "nx75_snapshot",
+    "sha256": "4e72ba88286ff5860840cb9dcd63b14cbdfed5f66bb8be7ab2e8d3eb85bc4898",
+    "dxf_sha256": "9f38406fb3779f3f5fd05b922b4e478dbcaa83e1e59025d1e4ea36879c66fdc5"
+  },
+  "sheet": {
+    "width": 841,
+    "height": 594,
+    "scale": 2.0,
+    "format": "A1"
+  },
+  "dimensions_readable": true,
+  "geometry_readable": true,
+  "projection": "first",
+  "dimensions": [],
+  "nx": {
+    "version": "7.5.0.32",
+    "total_features": 11,
+    "verified_features": 11,
+    "all_views": [
+      {
+        "id": "IX75_FRONT",
+        "box": [
+          200.15,
+          484.4,
+          412.85,
+          521.1
+        ]
+      },
+      {
+        "id": "IX75_TOP",
+        "box": [
+          200.15,
+          259.15,
+          412.85,
+          391.85
+        ]
+      },
+      {
+        "id": "IX75_LEFT",
+        "box": [
+          528.15,
+          484.4,
+          660.85,
+          521.1
+        ]
+      },
+      {
+        "id": "IX75_A",
+        "box": [
+          200.15,
+          141.9,
+          412.85,
+          178.6
+        ]
+      }
+    ],
+    "status": "mechanical_checks_passed",
+    "issues": [],
+    "rules": [
+      {
+        "id": "sheet",
+        "standard": "GB/T 14689—2008",
+        "clause": "3.1、3.2",
+        "label": "基本图幅",
+        "status": "passed"
+      },
+      {
+        "id": "values",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.1–3.3",
+        "label": "名义值与显示精度",
+        "status": "passed"
+      },
+      {
+        "id": "unique",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "3.4",
+        "label": "同一尺寸要素重复标注筛查",
+        "status": "passed"
+      },
+      {
+        "id": "extension",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.1.1",
+        "label": "标注关联与投影测距",
+        "status": "passed"
+      },
+      {
+        "id": "diameter",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "5.2",
+        "label": "原生直径标注",
+        "status": "passed"
+      },
+      {
+        "id": "lettering",
+        "standard": "GB/T 4458.4—2003",
+        "clause": "4.3.4",
+        "label": "尺寸数字与长线段干涉筛查",
+        "status": "passed"
+      },
+      {
+        "id": "repeat",
+        "standard": "GB/T 16675.2—2012",
+        "clause": "4.2.2",
+        "label": "相同结构数量",
+        "status": "passed"
+      },
+      {
+        "id": "section",
+        "standard": "GB/T 4458.6—2002",
+        "clause": "6.1",
+        "label": "剖视标识与剖面线",
+        "status": "passed"
+      }
+    ],
+    "feature_status": {
+      "derived": 1,
+      "direct": 10
+    },
+    "pages": [
+      {
+        "page": 1,
+        "size_mm": [
+          841.0010348849826,
+          594.000177001953
+        ],
+        "frame_left_top_right_bottom_mm": [
+          25.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "frame_widths_mm": {
+          "left": 0.499992,
+          "right": 0.499992,
+          "top": 0.499992,
+          "bottom": 0.499992
+        },
+        "stroke_widths_mm": {
+          "0.250014": 5,
+          "0.499992": 1
+        },
+        "text_mode": "outlined_with_hidden_search_text",
+        "actual_frame_clearance_mm": 11.275574323866103,
+        "hidden_text_runs": 88,
+        "images": 0,
+        "issues": []
+      }
+    ],
+    "excluded_views": [
+      "IX75_A",
+      "IX75_FRONT",
+      "IX75_LEFT"
+    ],
+    "excluded_dims": [
+      "SIZE_X",
+      "SIZE_Z"
+    ],
+    "other_controls": [
+      {
+        "id": "SIZE_X",
+        "value": 100,
+        "view": "IX75_FRONT",
+        "type": "HorizontalDimension"
+      },
+      {
+        "id": "SIZE_Z",
+        "value": 12,
+        "view": "IX75_FRONT",
+        "type": "VerticalDimension"
+      }
+    ],
+    "unresolved_dims": [],
+    "native_dimensions": 13,
+    "section_count": 1,
+    "manufacturing_release": false
+  }
+}
